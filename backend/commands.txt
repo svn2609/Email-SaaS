@@ -1,0 +1,7 @@
+Setup Prisma 
+
+1. 
+
+npm init -y
+
+npm install --save-dev prisma prisma-client-py

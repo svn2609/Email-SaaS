@@ -1,0 +1,47 @@
+# Use a slim Python image suitable for production
+FROM python:3.11-slim
+
+# Environment settings
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Set workdir inside the container
+WORKDIR /app
+
+# ---- System dependencies layer ----
+# Install system dependencies (only what you actually need)
+RUN apt-get update && apt-get install -y \
+    build-essential \
+ && rm -rf /var/lib/apt/lists/*
+
+# # Create a virtual environment (optional but recommended)
+
+# RUN python -m venv /opt/venv
+
+# # Activate the virtual environment
+# ENV PATH="/opt/venv/bin:$PATH"
+
+# ---- Python dependencies layer ----
+# Copy only requirements first so Docker cache is efficient
+COPY services/aurinko/requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ---- Application code ----
+# Copy the rest of the service code into the image
+# This should include: main.py, app/, prisma/, etc.
+COPY services/aurinko/ ./
+
+# ---- Prisma client generation ----
+# Assumes prisma/schema.prisma exists under /app/prisma
+ENV DATABASE_URL="postgresql://user:password@localhost:5432/placeholder_db"
+RUN prisma generate
+
+# Expose FastAPI port (for Docker; k8s will still specify targetPort)
+EXPOSE 7000
+
+# Default command: run the FastAPI app with Uvicorn
+# In Kubernetes you'll typically not change this, but you can override
+# CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port 8000"]

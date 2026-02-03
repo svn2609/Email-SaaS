@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY services/rag/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY services/rag/ ./
+# COPY prisma/ ./prisma/
+
+# RUN prisma generate
+
+EXPOSE 10000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "10000"]

@@ -1,0 +1,110 @@
+# ───────────────────────────────────────────────
+#  GLOBAL ENV / SECRETS
+# ───────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# Keys / Secrets
+*.pem
+*.key
+*.crt
+*.yaml
+
+# ───────────────────────────────────────────────
+#  NODE / NEXT / EXPRESS / FASTIFY
+# ───────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# build
+dist/
+build/
+.next/
+.nuxt/
+out/
+coverage/
+
+# Orama persistence / vector db temp
+orama-index.json
+orama-index-*.json
+
+# Prisma
+prisma/dev.db
+prisma/dev.db-journal
+prisma/migrations/
+.prisma/
+.prisma/**
+
+# ───────────────────────────────────────────────
+#  PYTHON / FASTAPI
+# ───────────────────────────────────────────────
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Cython / compiled
+*.so
+
+# virtual env
+env/
+venv/
+.venv/
+
+# Python cache/metadata
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.installed.cfg
+
+# Pytest / test cache
+.pytest_cache/
+.cache/
+
+# Build
+build/
+dist/
+htmlcov/
+.coverage
+.coverage.*
+
+# Database (SQLite, local dev)
+*.sqlite3
+*.db
+*.db-journal
+
+# ───────────────────────────────────────────────
+#  DOCKER
+# ───────────────────────────────────────────────
+*.pid
+docker-compose.override.yml
+
+# Local-only Docker data
+volume_data/
+
+# ───────────────────────────────────────────────
+#  IDE / EDITOR
+# ───────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# MacOS / system files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+
+# ───────────────────────────────────────────────
+#  LOG FILES
+# ───────────────────────────────────────────────
+logs/
+*.log
+*.log.*

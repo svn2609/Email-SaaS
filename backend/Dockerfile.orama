@@ -1,0 +1,22 @@
+FROM node:18-slim
+
+WORKDIR /app
+
+# Install OpenSSL and dependencies
+RUN apt-get update && \
+    apt-get install -y openssl && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY services/orama/package*.json ./ 
+RUN npm ci 
+
+COPY services/orama/prisma ./prisma/
+
+COPY services/orama/ ./ 
+
+# Build TypeScript
+# RUN npm run build
+
+EXPOSE 53477
+
+CMD ["sh", "-c", "npx prisma generate && npm run dev"]
